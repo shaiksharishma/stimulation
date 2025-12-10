@@ -1,0 +1,47 @@
+#include <stdio.h>
+
+int main() {
+    int arr[50], freq[50], n;
+    int i, j, count;
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter elements of the array:\n");
+    for (i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+        freq[i] = -1;  // Initialize frequency array
+    }
+
+    // Count frequency
+    for (i = 0; i < n; i++) {
+        count = 1;
+        if (freq[i] != 0) {
+            for (j = i + 1; j < n; j++) {
+                if (arr[i] == arr[j]) {
+                    count++;
+                    freq[j] = 0;  // Mark as counted
+                }
+            }
+            freq[i] = count;
+        }
+    }
+
+    // Print frequency
+    printf("\nFrequency of each element:\n");
+    for (i = 0; i < n; i++) {
+        if (freq[i] != 0) {
+            printf("%d occurs %d times\n", arr[i], freq[i]);
+        }
+    }
+
+    return 0;
+}
+Sample input:
+Enter the number of elements: 6
+Enter elements of the array:
+2 5 2 8 5 2
+Output:
+2 occurs 3 times
+5 occurs 2 times
+8 occurs 1 times
